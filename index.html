@@ -5,11 +5,11 @@
 .b{background:#fff;border-radius:8px;padding:10px;margin:6px 0;display:flex;align-items:center;gap:8px}.b .i{flex:1}.b small{color:#666}
 .q button{width:34px}.q span{display:inline-block;min-width:26px;text-align:center}
 #bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #2b6cb0;padding:10px}
-.f input{width:31%;box-sizing:border-box}#out{width:100%;height:110px;box-sizing:border-box;margin-top:6px}.pri{background:#2b6cb0;color:#fff;border:0}</style></head><body>
+.f input{width:31%;box-sizing:border-box}#out{width:100%;height:110px;box-sizing:border-box;margin-top:6px}.pri{background:#2b6cb0;color:#fff;border:0}#bar{z-index:99}.pri{position:relative;z-index:100}</style></head><body>
 <header><div class="w"><h2 style="margin:0">同學購書單</h2><small>空大書 9 折、坊間書 93 折</small></div></header>
 <div class="w"><div class="tabs"><button id="t1" class="on" onclick="tab('空大')">空大書</button><button id="t2" onclick="tab('坊間')">坊間書</button></div>
 <input id="s" placeholder="搜尋書名" oninput="draw()" style="width:100%;box-sizing:border-box"><div id="list"></div></div>
-<div id="bar"><div class="w"><div class="f"><input id="no" placeholder="編號*"> <input id="nm" placeholder="姓名*"> <input id="ph" placeholder="電話*"><input id="addr" placeholder="收件地址*" style="width:100%;margin-top:6px"></div>
+<div id="bar"><div class="w"><div class="f"><input id="no" placeholder="編號*"> <input id="nm" placeholder="姓名*"> <input id="ph" placeholder="電話*"><input id="addr" name="x_note" placeholder="收件地址*" autocomplete="off" style="width:100%;margin-top:4px;box-sizing:border-box">
 <div style="margin:6px 0">共 <b id="cnt">0</b> 本,書款 <b id="sub">0</b> + 運費 <b id="ship">0</b> = 應付 <b id="tot" style="color:#c53030;font-size:20px">0</b> 元 <button class="pri" onclick="mk()" style="float:right">送出訂單</button></div>
 <textarea id="out" style="display:none" readonly></textarea></div></div>
 <script>
