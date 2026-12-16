@@ -22,7 +22,7 @@ function draw(){const k=s.value.trim();list.innerHTML=B.filter(x=>x.t==cur&&x.n.
 function ch(i,d){Q[i]=Math.max(0,(Q[i]||0)+d);draw()}
 function calc(){let s1=0,n=0;B.forEach(x=>{const q=Q[x.id]||0;s1+=q*x.p;n+=q});const sh=shipFee(n);sub.textContent=s1;ship.textContent=sh;tot.textContent=s1+sh;cnt.textContent=n;return[s1,sh,n]}
 let busy=false;
-async function mk(){if(busy)return;if(!no.value.trim()||!nm.value.trim()||!ph.value.trim()||!addr.value.trim()){alert('請填編號、姓名、電話、收件地址');return}
+async function mk(){if(busy)return;if(!no.value.trim()||!nm.value.trim()||!ph.value.trim()||!addr.value.trim()){alert('請填編號、姓名、電話、收件地址');return}const [s1,sh,n]=calc();if(!n){alert('尚未選書');return}
 const items=B.filter(x=>Q[x.id]).map(x=>({type:x.t,name:x.n,price:x.p,qty:Q[x.id]}));
 let t=`編號:${no.value}\n姓名:${nm.value}\n電話:${ph.value}\n地址:${addr.value}\n`;items.forEach(x=>t+=`${x.name} x${x.qty} = ${x.price*x.qty}\n`);t+=`共${n}本 書款:${s1} 運費:${sh} 應付:${s1+sh}`;
 if(!confirm('確認送出訂單?\n\n'+t))return;
