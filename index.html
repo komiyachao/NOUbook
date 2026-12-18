@@ -21,8 +21,9 @@ const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxYxq3t9kVXgMCdGv2x77p
     const r=await fetch(SCRIPT_URL+'?action=books');
     const d=await r.json();
     B=d.map((x,i)=>({id:'S'+i,t:String(x['類別']).trim(),n:String(x['書名']).trim(),p:Number(x['單價'])})).filter(x=>x.n&&x.p>0);
-  }catch(e){
-    list.innerHTML='<p style="text-align:center;color:#c53030">書單載入失敗,請重新整理頁面</p>';
+    }catch(e){
+    console.log(e);
+    list.innerHTML='<p style="text-align:center;color:#c53030">書單載入失敗:'+e.message+'</p>';
     return;
   }
   draw();
